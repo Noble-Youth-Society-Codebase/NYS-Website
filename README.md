@@ -86,6 +86,6 @@ GitHub Actions independently builds and checks pushes and pull requests to `main
 
 ## Included
 
-Five main pages, three original utility routes, ten route aliases, 22 captured event entries, 24 slideshow images, and 16 profiles. Current leadership appears first, grouped by seniority, followed by past leadership grouped by term. Profiles appear two per row above 600 px and one per row on phones.
+Five main pages, three original utility routes, ten route aliases, 28 event entries, 24 slideshow images, and 16 profiles. The homepage features recent events from the archive. Current leadership appears first, grouped by seniority, followed by past leadership grouped by term. Profiles appear two per row above 600 px and one per row on phones.
 
 Contact prepares an email draft for the visitor to send; the chat button offers contact options. Wix's submission and live chat backends are not included. Enrollment retains the original Google Form link. See [migration notes](docs/MIGRATION.md) and [construction instructions](construction/README.md).

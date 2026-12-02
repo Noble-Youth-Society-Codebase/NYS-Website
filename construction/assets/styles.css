@@ -209,6 +209,62 @@ img {
   margin-top: 35px
 }
 
+.home-events {
+  max-width: 1225px;
+  margin: 0 auto;
+  padding: 0 28px 36px
+}
+
+.home-events-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-bottom: 24px
+}
+
+.home-events-heading h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem)
+}
+
+.home-events-heading a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: .2em
+}
+
+.event-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px
+}
+
+.event-highlight a {
+  display: block;
+  height: 100%;
+  background: #f3f6f3
+}
+
+.event-highlight a:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: .2em
+}
+
+.event-highlight img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover
+}
+
+.event-highlight-copy {
+  padding: 18px 20px 22px
+}
+
+.event-highlight h3 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem)
+}
+
 .home-gallery {
   padding: 35px 24px 70px
 }
@@ -435,6 +491,72 @@ textarea {
 
 .event-image+.event-image {
   margin-top: 22px
+}
+
+.event-video {
+  position: relative;
+  cursor: pointer
+}
+
+.event-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #173b22e8;
+  color: white;
+  font-size: 20px
+}
+
+.event-date {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--green);
+  font-size: 1rem;
+  font-weight: 700
+}
+
+.dated-event {
+  scroll-margin-top: 24px
+}
+
+.dated-event .event-media {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px
+}
+
+.dated-event .event-image {
+  margin: 0
+}
+
+.dated-event .event-image:first-child {
+  grid-column: 1 / -1
+}
+
+.dated-event .event-image:not(:first-child) img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover
+}
+
+.dated-event.text-event .event-copy {
+  display: block
+}
+
+.dated-event.text-event .event-title {
+  display: block;
+  min-height: 0;
+  margin-bottom: 20px;
+  text-align: left
+}
+
+.dated-event.text-event .event-description {
+  padding: 0
 }
 
 .image-first .event-copy {
@@ -664,7 +786,9 @@ dialog::backdrop {
   text-align: center
 }
 
-.lightbox figure img {
+.lightbox figure img,
+.lightbox figure video {
+  display: block;
   max-height: 80vh;
   max-width: 100%;
   object-fit: contain;
@@ -866,6 +990,15 @@ dialog::backdrop {
 
   .home-gallery {
     padding: 40px 20px
+  }
+
+  .home-events {
+    padding: 16px 20px 0
+  }
+
+  .event-highlights {
+    grid-template-columns: 1fr;
+    gap: 16px
   }
 
   .slide-image img {

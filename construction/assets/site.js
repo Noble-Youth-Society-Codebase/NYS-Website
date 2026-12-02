@@ -16,41 +16,83 @@
   };
   chat?.addEventListener('click', () => setChat(panel.hidden));
   $('.chat-close')?.addEventListener('click', () => setChat(false));
-  let photos = [],
-    photoIndex = 0;
+  let gallery = [],
+    mediaIndex = 0;
   const dialog = $('#lightbox');
-  const showPhoto = () => {
-    const current = photos[photoIndex];
-    $('#lightbox-image').src = current.src;
-    $('#lightbox-image').alt = current.caption;
-    $('#lightbox-caption').textContent = current.caption;
-    $('.lightbox-prev').hidden = $('.lightbox-next').hidden = photos.length < 2;
+  const viewerImage = $('#lightbox-image');
+  const viewerVideo = $('#lightbox-video');
+  const closeViewer = $('.lightbox-close');
+  const previous = $('.lightbox-prev');
+  const next = $('.lightbox-next');
+  const stopVideo = () => {
+    if (viewerVideo?.hasAttribute('src')) {
+      viewerVideo.pause();
+      viewerVideo.removeAttribute('src');
+      viewerVideo.removeAttribute('poster');
+      viewerVideo.load();
+    }
   };
-  const openPhotos = (items, index = 0) => {
-    photos = items;
-    photoIndex = index;
-    showPhoto();
+  const showMedia = () => {
+    const current = gallery[mediaIndex];
+    stopVideo();
+    viewerImage.hidden = current.video === true;
+    if (viewerVideo) viewerVideo.hidden = !current.video;
+    if (current.video) {
+      viewerVideo.poster = current.poster;
+      viewerVideo.src = current.src;
+      viewerVideo.setAttribute('aria-label', current.caption);
+    } else {
+      viewerImage.src = current.src;
+      viewerImage.alt = current.caption;
+    }
+    $('#lightbox-caption').textContent = current.caption;
+    previous.hidden = next.hidden = gallery.length < 2;
+  };
+  const openGallery = (items, index = 0) => {
+    gallery = items;
+    mediaIndex = index;
+    const viewerName = items.some(item => item.video) ? 'media' : 'photo';
+    dialog.setAttribute('aria-label', viewerName === 'media' ? 'Media viewer' : 'Photo viewer');
+    closeViewer.setAttribute('aria-label', `Close ${viewerName} viewer`);
+    previous.setAttribute('aria-label', `Previous ${viewerName}`);
+    next.setAttribute('aria-label', `Next ${viewerName}`);
+    showMedia();
     dialog.showModal();
   };
-  const movePhoto = step => {
-    photoIndex = (photoIndex + step + photos.length) % photos.length;
-    showPhoto();
+  const moveMedia = step => {
+    mediaIndex = (mediaIndex + step + gallery.length) % gallery.length;
+    showMedia();
   };
-  $('.lightbox-close')?.addEventListener('click', () => dialog.close());
-  $('.lightbox-prev')?.addEventListener('click', () => movePhoto(-1));
-  $('.lightbox-next')?.addEventListener('click', () => movePhoto(1));
+  closeViewer?.addEventListener('click', () => dialog.close());
+  previous?.addEventListener('click', () => moveMedia(-1));
+  next?.addEventListener('click', () => moveMedia(1));
+  dialog?.addEventListener('close', stopVideo);
   dialog?.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
   });
   dialog?.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft') movePhoto(-1);
-    if (event.key === 'ArrowRight') movePhoto(1);
+    if (event.target === viewerVideo || gallery.length < 2) return;
+    if (event.key === 'ArrowLeft') moveMedia(-1);
+    if (event.key === 'ArrowRight') moveMedia(1);
   });
-  document.querySelectorAll('[data-photo]').forEach(button => button.addEventListener('click',
-    () => openPhotos([{
-      src: button.dataset.photo,
-      caption: button.dataset.caption || ''
-    }])));
+  const mediaFromButton = button => ({
+    src: button.dataset.video || button.dataset.photo,
+    video: Boolean(button.dataset.video),
+    poster: button.dataset.poster,
+    caption: button.dataset.caption || ''
+  });
+  document.querySelectorAll('[data-photo], [data-video]').forEach(button => button.addEventListener('click', () => {
+    const selected = mediaFromButton(button);
+    const eventMedia = [...(button.closest('.event-row')?.querySelectorAll('.event-image') || [])]
+      .map(mediaFromButton);
+    const index = eventMedia.findIndex(item => item.src === selected.src);
+    if (index >= 0) {
+      openGallery(eventMedia, index);
+    } else {
+      openGallery([selected]);
+    }
+    if (selected.video) viewerVideo.play().catch(() => {});
+  }));
   const slides = window.NYS_DATA?.slides || [];
   let slideIndex = 0;
   const updateSlide = () => {
@@ -65,7 +107,7 @@
   };
   $('.slide-prev')?.addEventListener('click', () => moveSlide(-1));
   $('.slide-next')?.addEventListener('click', () => moveSlide(1));
-  $('.slide-image')?.addEventListener('click', () => openPhotos(slides.map((src, i) => ({
+  $('.slide-image')?.addEventListener('click', () => openGallery(slides.map((src, i) => ({
     src,
     caption: `Noble Youth Society photo ${i+1} of ${slides.length}`
   })), slideIndex));

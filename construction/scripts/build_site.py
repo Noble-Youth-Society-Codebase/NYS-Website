@@ -1,4 +1,5 @@
 """Build the portable website. Python standard library only."""
+from datetime import date
 from pathlib import Path
 from html import escape
 from html.parser import HTMLParser
@@ -26,11 +27,30 @@ def image(src, alt, cls='', lazy=True):
     return f'<img src="{e(src)}" alt="{e(alt)}" class="{cls}"' + (' loading="lazy"' if lazy else '') + ' decoding="async">'
 
 
+def event_date(value):
+    if not value:
+        return ''
+    if len(value) == 7:
+        label = f'{date.fromisoformat(value + "-01"):%B %Y}'
+    else:
+        day = date.fromisoformat(value)
+        label = f'{day:%B} {day.day}, {day.year}'
+    return f'<time class="event-date" datetime="{e(value)}">{e(label)}</time>'
+
+
+def event_media(event):
+    for item in event.get('media', event.get('images', [])):
+        yield {'src': item, 'alt': event['title']} if isinstance(item, str) else item
+
+
 def page(slug, title, body):
     links = ''.join(
         f'<a href="{s}.html"' + (' aria-current="page"' if s == slug else '') + f'>{t}</a>' for s,
         t in NAV
     )
+    viewer_video = ''
+    if slug == 'past-events':
+        viewer_video = '<video id="lightbox-video" controls playsinline preload="metadata" hidden></video>'
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} | Noble Youth Society</title><meta name="description" content="Youth-led volunteering and community service in Metro Vancouver since 2017.">
@@ -42,7 +62,7 @@ def page(slug, title, body):
 <main id="main">{body}</main>
 <footer class="site-footer"><div class="footer-brand">{image(d['footerLogo'],'Noble Youth Society logo')}<span>Noble Youth Society</span></div><a href="mailto:nobleyouthsociety@gmail.com">nobleyouthsociety@gmail.com</a><a href="https://www.instagram.com/nysnobleyouthsociety/" target="_blank" rel="noopener noreferrer">Instagram</a><p>©2022 by Noble Youth Society.</p></footer>
 <button class="chat-toggle" aria-expanded="false" aria-controls="chat-panel">Let's Chat!</button><aside class="chat-panel" id="chat-panel" aria-label="Contact Noble Youth Society" hidden><div class="chat-heading">Noble Youth Society<button class="chat-close" aria-label="Close contact panel">×</button></div><p>Hi! We'd love to hear from you.</p><a class="button" href="mailto:nobleyouthsociety@gmail.com">Email us</a><a href="index.html#contact">Write a message</a></aside>
-<dialog class="lightbox" id="lightbox" aria-label="Photo viewer"><button class="lightbox-close" aria-label="Close photo viewer">×</button><div class="lightbox-body"><button class="lightbox-prev" aria-label="Previous photo">‹</button><figure><img id="lightbox-image" alt=""><figcaption id="lightbox-caption"></figcaption></figure><button class="lightbox-next" aria-label="Next photo">›</button></div></dialog>
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer"><button class="lightbox-close" aria-label="Close photo viewer">×</button><div class="lightbox-body"><button class="lightbox-prev" aria-label="Previous photo">‹</button><figure><img id="lightbox-image" alt="">{viewer_video}<figcaption id="lightbox-caption"></figcaption></figure><button class="lightbox-next" aria-label="Next photo">›</button></div></dialog>
 </body></html>"""
     (OUT / f'{slug}.html').write_text(html, encoding='utf-8')
 
@@ -59,7 +79,26 @@ fields = ''.join(
         ('subject', 'Subject', 'text', False)
     ]
 )
+events_by_id = {event['id']: event for event in d['events'] if 'id' in event}
+event_highlights = ''
+for event_id in d.get('homeEvents', []):
+    event = events_by_id[event_id]
+    cover = next(event_media(event))
+    src = cover['poster'] if 'video' in cover else cover['src']
+    event_highlights += (
+        f'<article class="event-highlight"><a href="past-events.html#{e(event_id)}">'
+        f'{image(src, "")}<div class="event-highlight-copy">{event_date(event["date"])}'
+        f'<h3>{e(event["title"])}</h3></div></a></article>'
+    )
+highlights = ''
+if event_highlights:
+    highlights = (
+        '<section class="home-events" aria-labelledby="home-events-title"><header class="home-events-heading">'
+        '<h2 id="home-events-title">Recent Event Highlights</h2><a href="past-events.html">View all past events</a>'
+        f'</header><div class="event-highlights">{event_highlights}</div></section>'
+    )
 home = f"""<section class="welcome-section"><div class="welcome-inner">{image(d['hero'],'NYS volunteers at a community fundraiser','welcome-photo',False)}<div class="welcome-card"><h1>Welcome</h1>{para(d['welcome'])}<a class="button" href="#contact">Get in Touch</a></div></div></section>
+{highlights}
 <section class="home-gallery" aria-label="Slide show gallery"><div class="slideshow"><button class="slide-image" aria-label="Enlarge current photo">{image(d['slides'][0],'Noble Youth Society photo 1 of 24',lazy=False)}</button><button class="slide-prev" aria-label="Previous">‹</button><button class="slide-next" aria-label="Next">›</button><span class="slide-counter" aria-live="polite">1/24</span></div></section>
 <section class="contact-section" id="contact"><h2>CONTACT US</h2><form id="contact-form"><div class="form-grid">{fields}<label class="full"><span class="sr-only">Message</span><textarea name="message" placeholder="Type your message here..." rows="5" maxlength="5000" required></textarea></label></div><button class="button submit" type="submit">Submit</button><p class="form-note">Send your message with your email app.</p></form></section>
 <dialog class="message-dialog" id="message-dialog" aria-labelledby="message-title"><button class="message-close" aria-label="Close message preview">×</button><h2 id="message-title">Your message is ready</h2><p>Open your email app to send it to Noble Youth Society.</p><pre id="message-preview"></pre><div class="message-actions"><a id="email-draft" class="button" href="mailto:nobleyouthsociety@gmail.com">Open email app</a><button type="button" id="copy-message" class="button button-outline">Copy message</button></div><p id="copy-status" role="status"></p></dialog>"""
@@ -69,16 +108,44 @@ for number, event in enumerate(d['events']):
     if 'year' in event:
         archive += f'<div class="year-marker"><h2>{e(event["year"])}</h2></div>';
         continue
-    photos = ''.join(
-        f'<button class="event-image" data-photo="{e(src)}" data-caption="{e(event["title"])}" aria-label="Enlarge {e(event["title"])}">{image(src,event["title"])}</button>' for src in event['images']
-    )
+    media_buttons = []
+    for item in event_media(event):
+        if 'video' in item:
+            media_buttons.append(
+                f'<button class="event-image event-video" data-video="{e(item["video"])}" '
+                f'data-poster="{e(item["poster"])}" data-caption="{e(item["caption"])}" '
+                f'aria-label="Play {e(item["caption"])} video">{image(item["poster"], "")}'
+                '<span class="event-play-icon" aria-hidden="true">▶</span></button>'
+            )
+            continue
+        src, alt = item['src'], item['alt']
+        media_buttons.append(
+            f'<button class="event-image" data-photo="{e(src)}" data-caption="{e(alt)}" '
+            f'aria-label="Enlarge {e(alt)}">{image(src, alt)}</button>'
+        )
     actions = ''
     for action in event['actions']:
         if 'url' in action:
             actions += f'<a class="button" href="{e(action["url"])}" target="_blank" rel="noopener noreferrer">{e(action["label"])}</a>'
         else:
             actions += f'<button class="button" data-photo="{e(action["image"])}" data-caption="{e(event["title"])}">{e(action["label"])}</button>'
-    archive += f'<article class="event-row ' + ('image-first ' if number % 2 else '') + ('text-event' if not photos else '') + f'"><div class="event-copy"><h3 class="event-title">{e(event["title"])}</h3><div class="event-description">' + ''.join(para(p) for p in event['paragraphs']) + f'</div><div class="event-actions">{actions}</div></div>' + (f'<div class="event-media">{photos}</div>' if photos else '') + '</article>'
+    date_markup = event_date(event.get('date'))
+    classes = ['event-row']
+    if number % 2 and media_buttons:
+        classes.append('image-first')
+    if not media_buttons:
+        classes.append('text-event')
+    if date_markup:
+        classes.append('dated-event')
+    anchor = f' id="{e(event["id"])}"' if 'id' in event else ''
+    media = f'<div class="event-media">{"".join(media_buttons)}</div>' if media_buttons else ''
+    description = ''.join(para(p) for p in event['paragraphs'])
+    description = f'<div class="event-description">{description}</div>' if description else ''
+    archive += (
+        f'<article class="{" ".join(classes)}"{anchor}><div class="event-copy">'
+        f'{date_markup}<h3 class="event-title">{e(event["title"])}</h3>{description}'
+        f'<div class="event-actions">{actions}</div></div>{media}</article>'
+    )
 page('past-events', 'PAST EVENTS', archive + '</div>')
 def member_card(m):
     return f'<article class="member">{image(m["image"],m["name"],"member-photo")}<div class="member-copy"><p class="member-role">{e(m["role"])}</p><h4 class="member-name">{e(m["name"])}</h4>' + ''.join(para(p) for p in m['paragraphs']) + '</div></article>'

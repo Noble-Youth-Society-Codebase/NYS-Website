@@ -33,79 +33,314 @@
   "eventHero": "assets/images/f3b5ea_f42a5efe670c49828444ddf4f8fbccd7~mv2.jpg",
   "events": [
     {
-      "year": "2026 Year Event"
+      "year": "2026"
     },
     {
-      "title": "Seed Bussiness",
+      "id": "concert-of-gratitude",
+      "date": "2026-11-21",
+      "title": "Concert of Gratitude",
       "paragraphs": [
-        "Seed is a non-profit organization that gladly given NYS a free booth were one of our member went there and participate within this event. This is where youth entrepreneur can bring their product and ideas to show or sell it towards real customers.\nAt the end our NYS member Jim have earn the most and granted the best seller title with his Nightflare plushy!"
+        "White Rock, BC — Our members attended the Concert of Gratitude hosted by the Peace Arch Hospital Auxiliary Youth Group, running a booth that sold handmade Song brocade ornaments and botanical bookmarks. Member Jim showcased and sold his self-designed plush toys and presented one to Federal MP Ernie Klassen.",
+        "The event fostered exchange among local youth groups, showcased our society's talents, and gave students a valuable chance to give back to the community."
       ],
       "images": [
-        "assets/images/83cd4f_91dedf58e62046d89aa4e2d983194b44~mv2.png"
+        {
+          "src": "assets/images/events/2026/concert-of-gratitude-1.webp",
+          "alt": "Concert of Gratitude participants posing together beneath orange and gold balloons"
+        },
+        {
+          "src": "assets/images/events/2026/concert-of-gratitude-2.webp",
+          "alt": "NYS volunteers behind a red table displaying crafts and plush toys"
+        },
+        {
+          "src": "assets/images/events/2026/concert-of-gratitude-3.webp",
+          "alt": "Visitors browsing tables at the Concert of Gratitude"
+        }
       ],
       "actions": []
     },
     {
-      "title": "NYS Leadership meeting",
+      "id": "october-craft-event",
+      "date": "2026-10-23",
+      "title": "October Craft Event",
       "paragraphs": [
-        "NYS leaders have group up today in Ellen Sinclair Kennett Lodge on Friday Sept 26 during 1PM - 3PM, talking about many amazing event comming up and our yearly book/bottle drive and giving a invites to those who's interested in Bussiness a chance tosell their own product at West Vancouver Community Centre att Sunday 9AM - 1 PM under another non-profit organization. We're all happy to participate within the upcomming events see you there!"
+        "NYS members gathered to make brocade ornaments by hand. They cut patterned fabric and assembled the ornaments with decorative fittings and colourful tassels."
       ],
       "images": [
-        "assets/images/83cd4f_fbb3049c7de2433486f4237649722840~mv2.png"
+        {
+          "src": "assets/images/events/2026/october-craft-event-1.webp",
+          "alt": "Participants cutting patterned fabric and assembling ornaments around a craft table"
+        },
+        {
+          "src": "assets/images/events/2026/october-craft-event-2.webp",
+          "alt": "Participants working with scissors, fabric, and tassels at the craft workshop"
+        },
+        {
+          "src": "assets/images/events/2026/october-craft-event-3.webp",
+          "alt": "Participants working side by side with brocade pieces and ornament supplies"
+        }
       ],
       "actions": []
     },
     {
-      "title": "Garage sale",
+      "id": "seed-business-expo",
+      "date": "2026-09-26",
+      "title": "Seed Business Expo",
       "paragraphs": [
-        "On June 13th during 10AM - 2 PM we hosted a Garage sale where members sell their unwanted item or product to in our neighborhood.\nAll the members get to introduce their items to their neighbor and some people made a few sales witch will be donated."
+        "Seed provided NYS with a booth at its youth entrepreneurship expo, where young entrepreneurs could showcase and sell products. NYS member Jim earned the best seller title with his Nightflare plush toy."
       ],
       "images": [
-        "assets/images/83cd4f_9845c8690c9d413d8adb5658a76cfefc~mv2.png"
+        {
+          "src": "assets/images/events/2026/seed-business-expo-1.webp",
+          "alt": "Two young entrepreneurs holding Nightflare plush toys at the Seed Business Expo"
+        },
+        {
+          "src": "assets/images/events/2026/seed-business-expo-2.webp",
+          "alt": "A visitor and exhibitor talking at a table with purple plush toys"
+        },
+        {
+          "src": "assets/images/events/2026/seed-business-expo-3.webp",
+          "alt": "An exhibitor standing beside a display of plush toys and accessories"
+        }
       ],
       "actions": []
     },
     {
+      "id": "nys-leadership-meeting",
+      "date": "2026-09-25",
+      "title": "NYS Leadership Meeting",
+      "paragraphs": [
+        "NYS leaders met at Ellen Sinclair Kennett Lodge to plan activities, including the annual book and bottle drives and a chance for members to showcase their products at the Seed Business Expo."
+      ],
+      "media": [
+        {
+          "video": "assets/video/nys-leadership-meeting.mp4",
+          "poster": "assets/images/events/2026/nys-leadership-meeting-video.webp",
+          "caption": "NYS Leadership Meeting"
+        },
+        {
+          "src": "assets/images/events/2026/nys-leadership-meeting-2.webp",
+          "alt": "A presenter speaking from a lectern"
+        },
+        {
+          "src": "assets/images/events/2026/nys-leadership-meeting-3.webp",
+          "alt": "Event materials displayed beside an NYS banner"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "chongqing-pupu-ecology-exchange",
+      "date": "2026-08-04",
+      "title": "Chongqing PUPU Ecology Exchange",
+      "paragraphs": [
+        "The educational exchange with the Chongqing PUPU Ecology Group included an outdoor walk and a closer look at insects using illustrated guides."
+      ],
+      "images": [
+        {
+          "src": "assets/images/events/2026/chongqing-pupu-ecology-exchange-1.webp",
+          "alt": "Participants walking together along an outdoor path in Chongqing"
+        },
+        {
+          "src": "assets/images/events/2026/chongqing-pupu-ecology-exchange-2.webp",
+          "alt": "A participant pointing to illustrations in an insect guide"
+        },
+        {
+          "src": "assets/images/events/2026/chongqing-pupu-ecology-exchange-3.webp",
+          "alt": "Illustrated nature guides spread out on a picnic mat"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "photography-competition",
+      "date": "2026-07",
+      "title": "Photography Competition",
+      "paragraphs": [
+        "The July photography competition gallery includes close-ups of plants and insects, landscapes, and street scenes."
+      ],
+      "images": [
+        {
+          "src": "assets/images/events/2026/photography-competition-1.webp",
+          "alt": "A bee visiting a magenta flower"
+        },
+        {
+          "src": "assets/images/events/2026/photography-competition-2.webp",
+          "alt": "A sunlit row of buildings with green shutters"
+        },
+        {
+          "src": "assets/images/events/2026/photography-competition-3.webp",
+          "alt": "A pale yellow flower beneath red leaves"
+        },
+        {
+          "src": "assets/images/events/2026/photography-competition-4.webp",
+          "alt": "Reeds and trees reflected in a still pond"
+        },
+        {
+          "src": "assets/images/events/2026/photography-competition-5.webp",
+          "alt": "People in red coats walking past a snowy bus stop"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "garage-sale",
+      "date": "2026-06-13",
+      "title": "Garage Sale",
+      "paragraphs": [
+        "NYS members hosted a neighbourhood garage sale from 10 a.m. to 2 p.m. They sold second-hand items and other goods, with proceeds from sales set aside for donation."
+      ],
+      "images": [
+        {
+          "src": "assets/images/events/2026/garage-sale-1.webp",
+          "alt": "Shoppers browsing tables at the outdoor garage sale"
+        },
+        {
+          "src": "assets/images/events/2026/garage-sale-2.webp",
+          "alt": "Volunteers talking with a visitor at a sale table"
+        },
+        {
+          "src": "assets/images/events/2026/garage-sale-3.webp",
+          "alt": "Shoppers looking through a rack of second-hand clothing"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "starlight-gala",
+      "date": "2026-06-07",
+      "title": "Starlight Gala",
+      "paragraphs": [
+        "The Starlight Gala brought attendees together for a group photo and onstage recognition of community partners."
+      ],
+      "images": [
+        {
+          "src": "assets/images/events/2026/starlight-gala-1.webp",
+          "alt": "Community partners standing onstage at the Starlight Gala"
+        },
+        {
+          "src": "assets/images/events/2026/starlight-gala-2.webp",
+          "alt": "Starlight Gala attendees posing for a group photo"
+        },
+        {
+          "src": "assets/images/events/2026/starlight-gala-3.webp",
+          "alt": "A gala attendee holding a glass award"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "darts-hill-garden-park",
+      "date": "2026-05-30",
       "title": "Darts Hill Garden Park",
       "paragraphs": [
-        "Our members and leader within NYS organization get to explore the Darts Hill Garden with a amazing guild showing us the different plants in our local area.\nTaking a break from decice and walk around in nature, we also get to buy some plants at the end and the trip was amazing with no cost!"
+        "NYS members took a guided walk through Darts Hill Garden Park, learned about plants in the collection, and had a chance to buy plants at the end of the visit."
       ],
       "images": [
-        "assets/images/83cd4f_24a8a1c472554264a95f034c12f93627~mv2.jpg"
+        {
+          "src": "assets/images/events/2026/darts-hill-garden-park-1.webp",
+          "alt": "Visitors talking together among the trees at Darts Hill Garden Park"
+        },
+        {
+          "src": "assets/images/events/2026/darts-hill-garden-park-2.webp",
+          "alt": "A group walking a tree-lined garden path"
+        },
+        {
+          "src": "assets/images/events/2026/darts-hill-garden-park-3.webp",
+          "alt": "A visitor taking a close-up photo of a plant"
+        }
       ],
       "actions": []
     },
     {
-      "title": "Plant learnging and selling",
+      "id": "mothers-day-flower-arranging",
+      "date": "2026-05-08",
+      "title": "Mother’s Day Japanese Flower Arranging",
       "paragraphs": [
-        "On May 5th and 8th NYS members hosted a mothers day plant sale where members sell plants to members in our local area for monthers day event.\nWe also host a plant sale and learning lesson rasing hundreds of dollars for donation at the end of the year"
+        "Participants learned Japanese flower arranging in a Mother’s Day workshop and made their own arrangements with flowers and greenery."
       ],
       "images": [
-        "assets/images/83cd4f_cbfe114de27340f49428eafb238ed6a6~mv2.jpg",
-        "assets/images/83cd4f_fa82455e1daa4dfab0da70ad2754f101~mv2.jpg"
+        {
+          "src": "assets/images/events/2026/mothers-day-flower-arranging-1.webp",
+          "alt": "Workshop participants arranging flowers and stems in shallow containers"
+        },
+        {
+          "src": "assets/images/events/2026/mothers-day-flower-arranging-2.webp",
+          "alt": "An instructor introducing Japanese flower arranging beside a display screen"
+        },
+        {
+          "src": "assets/images/events/2026/mothers-day-flower-arranging-3.webp",
+          "alt": "Participants working on flower arrangements at long tables"
+        }
       ],
       "actions": []
     },
     {
-      "title": "Eco Friendly Carnival",
+      "id": "spring-plant-sale",
+      "date": "2026-05-03",
+      "title": "Spring Planting and Charity Sale",
       "paragraphs": [
-        "This is where NYS join up with other organization for a market sale base on eco friendly product on Apr 25. We sold many products like book, shirts and self made items.\nHundreds of guest have join the Carnival and we're happy that nearly everyone bring a smile back home after the day is complete."
+        "NYS members potted plants and offered them for sale to raise money for charity."
       ],
       "images": [
-        "assets/images/83cd4f_2f48f172b779415eb05ee93c481c405d~mv2.jpg"
+        {
+          "src": "assets/images/events/2026/spring-plant-sale-1.webp",
+          "alt": "NYS volunteers with potted flowers at the outdoor charity sale"
+        },
+        {
+          "src": "assets/images/events/2026/spring-plant-sale-2.webp",
+          "alt": "Volunteers potting plants together on the grass"
+        },
+        {
+          "src": "assets/images/events/2026/spring-plant-sale-3.webp",
+          "alt": "Pink flowers in pots ready for the sale"
+        }
       ],
       "actions": []
     },
     {
+      "id": "eco-friendly-carnival",
+      "date": "2026-04-25",
+      "title": "Eco-Friendly Carnival",
+      "paragraphs": [
+        "NYS joined other organizations at an outdoor market focused on sustainability and reuse. Members offered books, clothing, and handmade items."
+      ],
+      "images": [
+        {
+          "src": "assets/images/events/2026/eco-friendly-carnival-1.webp",
+          "alt": "NYS volunteers preparing a carnival stall with second-hand goods"
+        },
+        {
+          "src": "assets/images/events/2026/eco-friendly-carnival-2.webp",
+          "alt": "Visitors walking among stalls at the outdoor carnival"
+        },
+        {
+          "src": "assets/images/events/2026/eco-friendly-carnival-3.webp",
+          "alt": "Shoppers browsing a table of goods at the Eco-Friendly Carnival"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "book-drive",
+      "date": "2026-02-15",
       "title": "Book Drive",
       "paragraphs": [
-        "Dear NYS Members. Our book drive for Star Light Bookshop is now on! (Jan 30 – Feb 15) Please donate new or gently used children’s books, Chinese/English reads, literature, or AP textbooks.",
-        "Scan the QR code below for drop-off locations and hours.",
-        "Let’s share the gift of reading!",
-        "Thank you for your support!"
+        "From January 30 to February 15, NYS collected new and gently used books for Star Light Bookshop. The drive welcomed children’s books, Chinese and English books, literature, and AP textbooks."
       ],
       "images": [
-        "assets/images/83cd4f_8ac4c3a5acbc4ee8ba49460a258ec54c~mv2.jpg"
+        {
+          "src": "assets/images/events/2026/book-drive-1.webp",
+          "alt": "Boxes of donated books ready to be sorted"
+        },
+        {
+          "src": "assets/images/events/2026/book-drive-2.webp",
+          "alt": "Books displayed on shelves at the bookshop"
+        },
+        {
+          "src": "assets/images/events/2026/book-drive-3.webp",
+          "alt": "Two volunteers beside boxes of books at the bookshop"
+        }
       ],
       "actions": []
     },
@@ -478,5 +713,10 @@
     "Wix Office, 500 Terry Francois Street, San Francisco, CA 94158",
     "Use this space to tell guests more about this event, e.g., event schedule, speakers, important info & more. To customize this text head to Manage Event > Event Details.",
     "This is a paragraph about your event. You can tell guests about the event history, background, types of participants and more. This is a great place to give guests plenty of additional information to get them excited to register. To customize this text head to Manage Event > Event Details."
+  ],
+  "homeEvents": [
+    "concert-of-gratitude",
+    "seed-business-expo",
+    "photography-competition"
   ]
 }
