@@ -1,5 +1,9 @@
 (() => {
   'use strict';
+  if (document.body.classList.contains('page-index') && location.hash === '#contact') {
+    location.replace('contact-us.html');
+    return;
+  }
   const $ = (s) => document.querySelector(s);
   const menu = $('.menu-toggle');
   menu?.addEventListener('click', () => {
@@ -8,14 +12,6 @@
     menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     $('.site-nav').classList.toggle('open', open);
   });
-  const chat = $('.chat-toggle'),
-    panel = $('.chat-panel');
-  const setChat = open => {
-    panel.hidden = !open;
-    chat.setAttribute('aria-expanded', String(open));
-  };
-  chat?.addEventListener('click', () => setChat(panel.hidden));
-  $('.chat-close')?.addEventListener('click', () => setChat(false));
   let gallery = [],
     mediaIndex = 0;
   const dialog = $('#lightbox');

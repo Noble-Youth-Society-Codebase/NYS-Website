@@ -17,7 +17,8 @@ NAV = [
     ('past-events', 'PAST EVENTS'),
     ('upcoming-events', 'UPCOMING EVENTS'),
     ('our-members', 'OUR MEMBERS'),
-    ('join-us', 'JOIN US')
+    ('join-us', 'JOIN US'),
+    ('contact-us', 'CONTACT US')
 ]
 def e(v):
     return escape(str(v), quote=True)
@@ -61,24 +62,11 @@ def page(slug, title, body):
 <header class="site-header"><div class="brand-row"><a class="brand-logo" href="index.html" aria-label="Noble Youth Society home">{image(d['logo'],'Noble Youth Society logo',lazy=False)}</a><a class="brand-title" href="index.html">NOBLE YOUTH SOCIETY</a><button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">☰</button></div><nav class="site-nav" id="site-nav" aria-label="Main navigation">{links}</nav></header>
 <main id="main">{body}</main>
 <footer class="site-footer"><div class="footer-brand">{image(d['footerLogo'],'Noble Youth Society logo')}<span>Noble Youth Society</span></div><a href="mailto:nobleyouthsociety@gmail.com">nobleyouthsociety@gmail.com</a><a href="https://www.instagram.com/nysnobleyouthsociety/" target="_blank" rel="noopener noreferrer">Instagram</a><p>©2022 by Noble Youth Society.</p></footer>
-<button class="chat-toggle" aria-expanded="false" aria-controls="chat-panel">Let's Chat!</button><aside class="chat-panel" id="chat-panel" aria-label="Contact Noble Youth Society" hidden><div class="chat-heading">Noble Youth Society<button class="chat-close" aria-label="Close contact panel">×</button></div><p>Hi! We'd love to hear from you.</p><a class="button" href="mailto:nobleyouthsociety@gmail.com">Email us</a><a href="index.html#contact">Write a message</a></aside>
 <dialog class="lightbox" id="lightbox" aria-label="Photo viewer"><button class="lightbox-close" aria-label="Close photo viewer">×</button><div class="lightbox-body"><button class="lightbox-prev" aria-label="Previous photo">‹</button><figure><img id="lightbox-image" alt="">{viewer_video}<figcaption id="lightbox-caption"></figcaption></figure><button class="lightbox-next" aria-label="Next photo">›</button></div></dialog>
 </body></html>"""
     (OUT / f'{slug}.html').write_text(html, encoding='utf-8')
 
 
-fields = ''.join(
-    f'<label><span class="sr-only">{label}</span><input name="{name}" type="{kind}" placeholder="{label}" maxlength="250"' + (' required' if required else '') + '></label>' for name,
-    label,
-    kind,
-    required in [
-        ('name', 'Name', 'text', True),
-        ('email', 'Email', 'email', True),
-        ('phone', 'Phone', 'tel', False),
-        ('address', 'Address', 'text', False),
-        ('subject', 'Subject', 'text', False)
-    ]
-)
 events_by_id = {event['id']: event for event in d['events'] if 'id' in event}
 event_highlights = ''
 for event_id in d.get('homeEvents', []):
@@ -97,12 +85,27 @@ if event_highlights:
         '<h2 id="home-events-title">Recent Event Highlights</h2><a href="past-events.html">View all past events</a>'
         f'</header><div class="event-highlights">{event_highlights}</div></section>'
     )
-home = f"""<section class="welcome-section"><div class="welcome-inner">{image(d['hero'],'NYS volunteers at a community fundraiser','welcome-photo',False)}<div class="welcome-card"><h1>Welcome</h1>{para(d['welcome'])}<a class="button" href="#contact">Get in Touch</a></div></div></section>
+home = f"""<section class="welcome-section"><div class="welcome-inner">{image(d['hero'],'NYS volunteers at a community fundraiser','welcome-photo',False)}<div class="welcome-card"><h1>Welcome</h1>{para(d['welcome'])}<a class="button" href="contact-us.html">Get in Touch</a></div></div></section>
 {highlights}
-<section class="home-gallery" aria-label="Slide show gallery"><div class="slideshow"><button class="slide-image" aria-label="Enlarge current photo">{image(d['slides'][0],'Noble Youth Society photo 1 of 24',lazy=False)}</button><button class="slide-prev" aria-label="Previous">‹</button><button class="slide-next" aria-label="Next">›</button><span class="slide-counter" aria-live="polite">1/24</span></div></section>
-<section class="contact-section" id="contact"><h2>CONTACT US</h2><form id="contact-form"><div class="form-grid">{fields}<label class="full"><span class="sr-only">Message</span><textarea name="message" placeholder="Type your message here..." rows="5" maxlength="5000" required></textarea></label></div><button class="button submit" type="submit">Submit</button><p class="form-note">Send your message with your email app.</p></form></section>
-<dialog class="message-dialog" id="message-dialog" aria-labelledby="message-title"><button class="message-close" aria-label="Close message preview">×</button><h2 id="message-title">Your message is ready</h2><p>Open your email app to send it to Noble Youth Society.</p><pre id="message-preview"></pre><div class="message-actions"><a id="email-draft" class="button" href="mailto:nobleyouthsociety@gmail.com">Open email app</a><button type="button" id="copy-message" class="button button-outline">Copy message</button></div><p id="copy-status" role="status"></p></dialog>"""
+<section class="home-gallery" aria-label="Slide show gallery"><div class="slideshow"><button class="slide-image" aria-label="Enlarge current photo">{image(d['slides'][0],'Noble Youth Society photo 1 of 24',lazy=False)}</button><button class="slide-prev" aria-label="Previous">‹</button><button class="slide-next" aria-label="Next">›</button><span class="slide-counter" aria-live="polite">1/24</span></div></section>"""
 page('index', 'HOME', home)
+
+fields = ''.join(
+    f'<label><span class="sr-only">{label}</span><input name="{name}" type="{kind}" placeholder="{label}" maxlength="250"' + (' required' if required else '') + '></label>'
+    for name, label, kind, required in [
+        ('name', 'Name', 'text', True),
+        ('email', 'Email', 'email', True),
+        ('phone', 'Phone', 'tel', False),
+        ('address', 'Address', 'text', False),
+        ('subject', 'Subject', 'text', False)
+    ]
+)
+contact = f"""<section class="contact-section" aria-labelledby="contact-title">
+<div class="contact-intro"><h1 id="contact-title">Contact Us</h1><p>Have a question about Noble Youth Society, our events, or getting involved?</p><a href="mailto:nobleyouthsociety@gmail.com">nobleyouthsociety@gmail.com</a></div>
+<form id="contact-form"><div class="form-grid">{fields}<label class="full"><span class="sr-only">Message</span><textarea name="message" placeholder="Type your message here..." rows="5" maxlength="5000" required></textarea></label></div><button class="button submit" type="submit">Preview message</button><p class="form-note">Send your message with your email app.</p></form></section>
+<dialog class="message-dialog" id="message-dialog" aria-labelledby="message-title"><button class="message-close" aria-label="Close message preview">×</button><h2 id="message-title">Your message is ready</h2><p>Open your email app to send it to Noble Youth Society.</p><pre id="message-preview"></pre><div class="message-actions"><a id="email-draft" class="button" href="mailto:nobleyouthsociety@gmail.com">Open email app</a><button type="button" id="copy-message" class="button button-outline">Copy message</button></div><p id="copy-status" role="status"></p></dialog>"""
+page('contact-us', 'CONTACT US', contact)
+
 archive = f'<section class="events-hero">{image(d["eventHero"],"NYS Halloween",lazy=False)}<h1>Empowering<br>Youth Since Day 1</h1></section><div class="event-archive">'
 for number, event in enumerate(d['events']):
     if 'year' in event:
@@ -247,6 +250,7 @@ aliases = {
     'upcoming-events': 'upcoming-events',
     'our-members': 'our-members',
     'join-us': 'join-us',
+    'contact-us': 'contact-us',
     'search': 'search',
     'schedule': 'schedule',
     'event-details-registration': 'event-details-registration'
@@ -258,4 +262,4 @@ for alias, slug in aliases.items():
         f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../{slug}.html"><title>Noble Youth Society</title></head><body><a href="../{slug}.html">Continue to Noble Youth Society</a></body></html>',
         encoding='utf-8'
     )
-print('Built eight pages and ten route aliases.')
+print(f'Built {len(NAV) + 3} pages and {len(aliases)} route aliases.')

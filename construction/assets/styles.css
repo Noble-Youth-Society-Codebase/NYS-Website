@@ -134,8 +134,9 @@ img {
 
 .site-nav {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 50px;
+  gap: 12px 50px;
   padding: 20px 0 25px;
   border-top: 1px solid #ddd;
   font-family: oswald, Arial, sans-serif;
@@ -322,16 +323,26 @@ img {
 
 .contact-section {
   display: grid;
-  grid-template-columns: 1fr 1.6fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
   gap: 80px;
   max-width: 1100px;
   padding: 25px 28px;
-  margin: 30px auto 110px;
-  scroll-margin-top: 30px
+  margin: 30px auto 70px
 }
 
-.contact-section h2 {
-  font-size: 40px
+.contact-intro h1 {
+  font-size: 40px;
+  margin-bottom: 16px
+}
+
+.contact-intro p {
+  margin-bottom: 12px
+}
+
+.contact-intro a {
+  color: var(--green);
+  text-decoration: underline;
+  overflow-wrap: anywhere
 }
 
 .form-grid {
@@ -704,58 +715,6 @@ textarea {
   margin-bottom: 25px
 }
 
-.chat-toggle {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 20;
-  border: 0;
-  border-radius: 32px;
-  background: #2700ff;
-  color: white;
-  padding: 14px 30px;
-  font: 17px/1.5 Arial, sans-serif;
-  box-shadow: 0 3px 12px #0002
-}
-
-.chat-panel {
-  position: fixed;
-  bottom: 90px;
-  right: 24px;
-  z-index: 25;
-  width: min(340px, calc(100vw - 32px));
-  background: white;
-  box-shadow: 0 4px 32px #0003;
-  border-radius: 10px;
-  overflow: hidden;
-  padding: 0 24px 26px
-}
-
-.chat-heading {
-  display: flex;
-  justify-content: space-between;
-  color: white;
-  background: #2700ff;
-  padding: 20px;
-  margin: 0 -24px
-}
-
-.chat-close {
-  border: 0;
-  color: white;
-  background: none;
-  font-size: 25px
-}
-
-.chat-panel p {
-  margin: 22px 0
-}
-
-.chat-panel>a {
-  display: block;
-  margin-top: 15px
-}
-
 dialog {
   border: 0;
   padding: 0
@@ -872,7 +831,7 @@ dialog::backdrop {
   }
 
   .site-nav {
-    gap: 28px;
+    column-gap: clamp(14px, 2.8vw, 28px);
     font-size: 20px
   }
 
@@ -1013,17 +972,18 @@ dialog::backdrop {
   }
 
   .contact-section {
-    display: block;
+    grid-template-columns: 1fr;
+    gap: 24px;
     padding: 0 24px;
-    margin: 45px auto 70px
+    margin: 32px auto 45px
   }
 
-  .contact-section h2 {
-    font-size: 30px;
-    margin-bottom: 30px
+  .contact-intro h1 {
+    font-size: 32px
   }
 
   .form-grid {
+    grid-template-columns: 1fr;
     gap: 8px
   }
 
@@ -1039,18 +999,6 @@ dialog::backdrop {
 
   .site-footer>a {
     font-size: 14px
-  }
-
-  .chat-toggle {
-    padding: 12px 18px;
-    bottom: 16px;
-    right: 16px;
-    font-size: 14px
-  }
-
-  .chat-panel {
-    right: 16px;
-    bottom: 80px
   }
 
   .events-hero {

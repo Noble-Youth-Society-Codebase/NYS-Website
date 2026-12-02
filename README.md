@@ -32,6 +32,7 @@ For AWS Amplify drag-and-drop deployment, run `python construction/scripts/packa
 │   ├── past-events.html
 │   ├── upcoming-events.html
 │   ├── join-us.html
+│   ├── contact-us.html
 │   └── assets/                   # Local media and runtime files
 ├── construction/                 ← EDIT / BUILD FILES
 │   ├── README.md
@@ -86,6 +87,6 @@ GitHub Actions independently builds and checks pushes and pull requests to `main
 
 ## Included
 
-Five main pages, three original utility routes, ten route aliases, 28 event entries, 24 slideshow images, and 16 profiles. The homepage features recent events from the archive. Current leadership appears first, grouped by seniority, followed by past leadership grouped by term. Profiles appear two per row above 600 px and one per row on phones.
+Six main pages, three original utility routes, eleven route aliases, 28 event entries, 24 slideshow images, and 16 profiles. The homepage features recent events from the archive. Current leadership appears first, grouped by seniority, followed by past leadership grouped by term. Profiles appear two per row above 600 px and one per row on phones.
 
-Contact prepares an email draft for the visitor to send; the chat button offers contact options. Wix's submission and live chat backends are not included. Enrollment retains the original Google Form link. See [migration notes](docs/MIGRATION.md) and [construction instructions](construction/README.md).
+The Contact Us page lists the society’s email address and prepares an email draft for the visitor to send. Enrollment retains the original Google Form link. See [migration notes](docs/MIGRATION.md) and [construction instructions](construction/README.md).
